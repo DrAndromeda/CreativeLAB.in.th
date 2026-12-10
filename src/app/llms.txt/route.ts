@@ -1,7 +1,9 @@
 import { HUBS } from "@/content/hubs";
+import { SERVICE_LANDINGS } from "@/content/services";
+import { INDUSTRIES } from "@/content/industries";
+import { LOCATIONS } from "@/content/locations";
+import { CONCEPTS } from "@/content/concepts";
 import { SITE } from "@/content/site";
-
-export const dynamic = "force-static";
 
 export function GET() {
   const lines: string[] = [];
@@ -9,12 +11,14 @@ export function GET() {
   lines.push(`# ${SITE.name}`);
   lines.push("");
   lines.push(
-    `> ${SITE.name} is a creative content and advertising agency based on ${SITE.location}. We provide advertising, social media, photography, video production, web design and branding for villas, restaurants, hospitality brands and local businesses on the island.`
+    `> ${SITE.name} is a creative content and advertising agency based on Koh Phangan and working across Koh Phangan, Koh Samui and Koh Tao, Thailand. We provide advertising, social media, photography, video production, web design and branding for villas, restaurants, hospitality brands and local businesses on the islands.`
   );
   lines.push("");
   lines.push(`Website: ${SITE.url}`);
   lines.push(`Location: ${SITE.location}`);
   lines.push(`Contact: ${SITE.email}`);
+  lines.push(`Address: ${SITE.address.display}`);
+  lines.push(`Full version (service descriptions + FAQs): ${SITE.url}/llms-full.txt`);
   lines.push("");
   lines.push("## Services");
   lines.push("");
@@ -27,6 +31,22 @@ export function GET() {
     }
     lines.push("");
   }
+
+  lines.push("## Core services");
+  for (const page of SERVICE_LANDINGS) {
+    lines.push(`- ${page.navLabel}: ${SITE.url}/services/${page.slug} — ${page.metaDescription}`);
+  }
+  lines.push("");
+  lines.push("## Industries");
+  for (const page of INDUSTRIES) lines.push(`- ${page.navLabel}: ${SITE.url}/industries/${page.slug}`);
+  lines.push("");
+  lines.push("## Locations");
+  for (const page of LOCATIONS) lines.push(`- ${page.navLabel}: ${SITE.url}/locations/${page.slug}`);
+  lines.push("");
+
+  lines.push("## Concept projects (original demonstration work for fictional businesses, not client projects)");
+  for (const c of CONCEPTS) lines.push(`- ${c.title}: ${SITE.url}/portfolio/${c.slug}`);
+  lines.push("");
 
   lines.push("## Key pages");
   lines.push(`- About: ${SITE.url}/about`);

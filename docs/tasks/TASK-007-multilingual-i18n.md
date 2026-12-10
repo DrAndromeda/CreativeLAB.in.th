@@ -2,7 +2,7 @@
 
 **Priority:** P0
 **Phase:** 7
-**Status:** Infrastructure done, translated content not started
+**Status:** Done as LLM draft (2026-09-22), pending native review — see `docs/i18n.md`
 
 EN is the master copy; RU, TH and HE need **native, professionally
 adapted** translations per page — the proposal explicitly rules out
@@ -78,7 +78,7 @@ warning and by inspecting the `out/` output — no unprefixed EN routes or
 
 Reverted `next.config.ts` to plain (no `output`/`basePath`/`assetPrefix`)
 to unblock local dev and match the real deployment target (Vercel/Node —
-confirmed with the team, not GitHub Pages). See `PROGRESS.md`'s "Open
+confirmed with the team, not GitHub Pages). See `TO-DO_2026-11-03.md`'s "Open
 Questions & Blockers" for the still-open GitHub Pages / `deploy.yml`
 reconciliation and the `SITE.url` vs. actual Pages URL mismatch —
 neither touched here since they're the teammate's call to make.
